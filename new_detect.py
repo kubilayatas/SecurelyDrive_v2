@@ -8,30 +8,27 @@ import threading
 import time
 import requests
 import os
-from playsound import playsound
+from dotenv import load_dotenv
 
-SoundWarnFlag = False
+# Load environment variables
+load_dotenv()
 
-PhoneWarnFlag = False
-CigaretteWarnFlag = False
-TextingWarnFlag = False
-DistractionWarnFlag = False
+from elements.yolo import OBJ_DETECTION
+from elements.Look_classifier import Look_Classifier
+from elements.Lstm_decision import Lstm_decision
+from elements.warning_manager import WarningManager
 
-PhoneWarnCounter = 0
-CigaretteWarnCounter = 0
-TextingWarnCounter = 0
-DistractionWarnCounter = 0
+from models.experimental import attempt_load
+from utils.torch_utils import select_device
+from utils.general import scale_coords
+from utils.plots import plot_one_box
 
-PhoneWarnCounter2 = 0
-CigaretteWarnCounter2 = 0
-TextingWarnCounter2 = 0
+# Configuration from Env
+ZTE_IP = os.getenv("ZTE_MODEM_IP", "192.168.0.1")
+ZTE_PASS = os.getenv("ZTE_MODEM_PASSWORD", "admin")
+TARGET_PHONE = os.getenv("TARGET_PHONE_NUMBER", "05*********")
+PERSON_NAME = "Fatma"
 
-PhoneNumber = "05*********"
-
-Person = "Fatma"
-FPS = 0
-
-distractionLevel = 0
 distLevPHN = 0.3
 distLevCIG = 0.2
 distLevTEX = 0.3
@@ -39,18 +36,6 @@ distLevLKG = 0.2
 
 conveyor = []
 value_conveyor = []
-
-
-from elements.yolo import OBJ_DETECTION
-from elements.Look_classifier import Look_Classifier
-from elements.Lstm_decision import Lstm_decision
-from elements.zte_modem_api import zte_modem
-
-
-from models.experimental import attempt_load
-from utils.torch_utils import select_device
-from utils.general import scale_coords
-from utils.plots import plot_one_box
 
 def gstreamer_pipeline(
     capture_width=1280,
@@ -79,80 +64,6 @@ def gstreamer_pipeline(
         )
     )
 
-def Warn_Conveyor(warnType,person):
-    sound_file = "./wav/" + warnType + " - " + person + ".wav"
-    return sound_file
-
-def play_conveyor(conveyor):
-    global SoundWarnFlag
-    if not SoundWarnFlag:
-        SoundWarnFlag = True
-        for sound in conveyor:
-            playsound(sound)
-        SoundWarnFlag = False
-
-def Start_Warn(conv):
-    global conveyor
-    t1 = threading.Thread(target = play_conveyor, args = ([conv]), daemon = True)
-    t1.start()
-    conveyor = []
-###############################
-def PhoneWarnFlagToggle(t):
-    global PhoneWarnFlag
-    global PhoneWarnCounter
-    global PhoneWarnCounter2
-    PhoneWarnCounter +=1
-    if PhoneWarnCounter > 3:
-        PhoneWarnCounter = 0
-        PhoneWarnCounter2 += 1
-        Start_Warn([Warn_Conveyor("PhoneCallWarn", Person)])
-        if PhoneWarnCounter2 > 1:
-            PhoneWarnCounter2 = 0
-            send_sms(PhoneNumber,"01**29* plakali aracin surucusu, arac kullanirken telefon gorusmesi yapmaktadir.")
-    time.sleep(30)
-    PhoneWarnFlag = False
-
-def CigaretteWarnFlagToggle(t):
-    global CigaretteWarnFlag
-    global CigaretteWarnCounter
-    global CigaretteWarnCounter2
-    CigaretteWarnCounter +=1
-    if CigaretteWarnCounter > 3:
-        CigaretteWarnCounter = 0
-        CigaretteWarnCounter2 += 1
-        Start_Warn([Warn_Conveyor("CigaretteWarn",Person)])
-        if CigaretteWarnCounter2 > 1:
-            CigaretteWarnCounter2 = 0
-            send_sms(PhoneNumber,"01**29* plakali aracin surucusu, direksiyon basinda sigara kullanmaktadir.")
-    time.sleep(30)
-    CigaretteWarnFlag = False
-
-def TextingWarnFlagToggle(t):
-    global TextingWarnFlag
-    global TextingWarnCounter
-    global TextingWarnCounter2
-    TextingWarnCounter +=1
-    if TextingWarnCounter > 3:
-        TextingWarnCounter = 0
-        TextingWarnCounter2 += 1
-        Start_Warn([Warn_Conveyor("TextingWarn", Person)])
-        if TextingWarnCounter2 > 1:
-            TextingWarnCounter2 = 0
-            send_sms(PhoneNumber,"01**29* plakali aracin surucusu, arac kullanirken cep telefonu ile mesajlasmaktadir.")
-    time.sleep(30)
-    TextingWarnFlag = False
-
-def DistractionWarnFlagToggle(t):
-    global DistractionWarnFlag
-    global DistractionWarnCounter
-    DistractionWarnCounter +=1
-    #Start_Warn([Warn_Conveyor("DistractionLevel", Person)])
-    if DistractionWarnCounter % 2 == 1:
-        send_sms(PhoneNumber,"01**29* plakali aracin surucusunun dikkat daginikligi seviyesi cok yuksek!")
-    time.sleep(30)
-    DistractionWarnFlag = False
-        
-###############################
 def dweet(variable):
     url = "https://dweet.io/dweet/for/"
     url += "DistLev"
@@ -163,15 +74,7 @@ def dweet(variable):
         requests.post(url=url)
     except:
         print("Hata: Dweet gönderilemedi! İnternet bağlantısını kontrol ediniz.")
-###############################
-def zte_sms(number,message):
-    zte_modem.send_sms("{}".format(number), "{}".format(message))
 
-def send_sms(number,message):
-    if zte_modem is not None:
-        threading.Thread(target = zte_sms, args=(number,message), daemon = True).start()
-
-###############################
 def equalize_image(img,method = 'HE'):
     img_yuv = cv2.cvtColor(img, cv2.COLOR_BGR2YUV)
     if method == 'HE':
@@ -219,22 +122,16 @@ def detect():
     
     Object_detector = OBJ_DETECTION(opt.DetectorWeights, opt.device, opt.img_size)
     
-    
     if opt.drv_gaze:
         Gaze_Detector = Look_Classifier(opt.DriverGazeWeights, "resnet50", opt.deviceGAZE)
     if opt.lstm_detect:
         LSTM_detector = Lstm_decision(opt.LSTMWeights[0],opt.deviceLSTM)
-    
-    
+        
     names = Object_detector.classes
     colors = [[random.randint(0, 255) for _ in range(3)] for _ in names]
     
-    global PhoneWarnFlag
-    global CigaretteWarnFlag
-    global TextingWarnFlag
-    global DistractionWarnFlag
-    
-    
+    # Initialize Warning Manager
+    warning_manager = WarningManager(TARGET_PHONE, ZTE_IP, ZTE_PASS)
     
     if opt.source == 0:
         cap = cv2.VideoCapture(0)
@@ -245,98 +142,83 @@ def detect():
     im0 = []
     capture_count = 0
     if cap.isOpened():
-        global distractionLevel
+        distractionLevel = 0.0
         window_handle = cv2.namedWindow("CSI Camera", cv2.WINDOW_AUTOSIZE) #cv2.WINDOW_AUTOSIZE
         # Window
         while cv2.getWindowProperty("CSI Camera", 0) >= 0:
             time1 = time.time()
             ret, frame = cap.read()
+            if not ret:
+                break
+                
             img = letterbox(frame, new_shape=opt.img_size)[0]
             im0 = frame.copy()
             distractionLevel = 0.0
-            if ret:
-                # detection process
-                objs,pred= Object_detector.detect(img)
-                LstmDetFlag = True
-                looking = ""
-                # plotting
-                conveyor = []
-                phn_trd = threading.Thread(target = PhoneWarnFlagToggle, args = [time.time()],daemon=True)
-                cgr_trd = threading.Thread(target = CigaretteWarnFlagToggle, args = [time.time()],daemon=True)
-                tx_trd = threading.Thread(target = TextingWarnFlagToggle, args = [time.time()],daemon=True)
-                dist_trd = threading.Thread(target = DistractionWarnFlagToggle, args = [time.time()],daemon=True)
-                value_conveyor = []
-                for obj in objs:
-                    # print(obj)
-                    label = obj['label']
-                    score = obj['score']
-                    [(xmin,ymin),(xmax,ymax)] = obj['bbox']
-                    color = colors[names.index(label)]
-                    #gn = torch.tensor(im0.shape)[[1, 0, 1, 0]]  # normalization gain whwh
-                    coords = torch.tensor([pred[0][:, :4][objs.index(obj)].tolist()])
-                    coords = scale_coords(img.shape, coords, im0.shape).round()
-                    plot_one_box(coords.tolist()[0], im0, label=label, color=color, line_thickness=1)
-                    #im0 = cv2.rectangle(im0, (xmin,ymin), (xmax,ymax), color, 2) 
-                    #im0 = cv2.putText(im0, f'{label} ({str(score)})', (xmin,ymin), cv2.FONT_HERSHEY_SIMPLEX , 0.75, color, 1, cv2.LINE_AA)
-                    
-                    if opt.drv_gaze:
-                        if label == "DriverFace":
-                            looking = Gaze_Detector.predict_DriverGaze(frame, obj)
-                            #print(looking)
-                if opt.lstm_detect and LstmDetFlag:
-                    LstmDetFlag = False
-                    lstm_dat = LSTM_detector.elestiem(pred,names,frame.shape,img.shape)
-                    lstm_dat.append(1.0 if looking=="forward" else 0.0)
-                    lstm_o,lstm_output = LSTM_detector.lstm_det(lstm_dat)
-                    distractionLevel += lstm_output[0]*distLevPHN
-                    distractionLevel += lstm_output[1]*distLevCIG
-                    distractionLevel += lstm_output[2]*distLevTEX
-                    distractionLevel += (1.0 if looking=="forward" else 0.0)*distLevLKG
-                    lab = ''.join([str(elem) for elem in lstm_o])
-                    PhoneCall = bool(int(lstm_o[0]))
-                    Smoking = bool(int(lstm_o[1]))
-                    Texting = bool(int(lstm_o[2]))
-                    width = im0.shape[1]
-                    height = im0.shape[0]
-                    text_scale = height/960
-                    txt_wid = int(width/4)
-                    txt_height = int(20*(text_scale/0.5))
-                    im0 = cv2.putText(im0, "Phone Call: " + ("True" if PhoneCall else "False"), (0, txt_height), 0, text_scale, ([0, 0, 255] if PhoneCall else [255, 0, 0]), thickness=1, lineType=cv2.LINE_AA)
-                    im0 = cv2.putText(im0, "   Smoking: " + ("True" if Smoking else "False"), (txt_wid*1, txt_height), 0, text_scale, ([0, 0, 225] if Smoking else [225, 0, 0]), thickness=1, lineType=cv2.LINE_AA)
-                    im0 = cv2.putText(im0, "   Texting: " + ("True" if Texting else "False"), (txt_wid*2, txt_height), 0, text_scale, ([0, 0, 225] if Texting else [225, 0, 0]), thickness=1, lineType=cv2.LINE_AA)
-                    im0 = cv2.putText(im0, "   Looking: " + (looking),                          (txt_wid*3, txt_height), 0, text_scale, ([0, 0, 225] if looking=="other" else [225, 0, 0]), thickness=1, lineType=cv2.LINE_AA)
-                    value_conveyor.append("PhnCall" + ("=1" if PhoneCall else "=0"))
-                    value_conveyor.append("Smk" + ("=1" if Smoking else "=0"))
-                    value_conveyor.append("Txt" + ("=1" if Texting else "=0"))
-                    if PhoneCall and not PhoneWarnFlag:
-                        conveyor.append(Warn_Conveyor("PhoneCall", Person))
-                        PhoneWarnFlag = True
-                        phn_trd.start()
-                    if Smoking and not CigaretteWarnFlag:
-                        conveyor.append(Warn_Conveyor("Cigarette", Person))
-                        CigaretteWarnFlag = True
-                        cgr_trd.start()
-                    if Texting and not TextingWarnFlag:
-                        conveyor.append(Warn_Conveyor("Texting", Person))
-                        TextingWarnFlag = True
-                        tx_trd.start()
-                    if distractionLevel.item()*100 > 40.0 and not DistractionWarnFlag:
-                        conveyor.append(Warn_Conveyor("DistractionLevel", Person))
-                        DistractionWarnFlag = True
-                        dist_trd.start()
-                    
-
             
-            if conveyor != []: Start_Warn(conveyor)
-            im0 = cv2.putText(im0, "Distraction: % {:.2f}".format(distractionLevel.item()*100),(0, txt_height*3), 0, text_scale,[0, 0, 255], thickness=1, lineType=cv2.LINE_AA)
-            value_conveyor.append("DistractionLevel={:.2f}".format(distractionLevel.item()*100))
-            value_conveyor.append("PhoneWarnCounter={}".format(PhoneWarnCounter))
-            value_conveyor.append("CigaretteWarnCounter={}".format(CigaretteWarnCounter))
-            value_conveyor.append("TextingWarnCounter={}".format(TextingWarnCounter))
-            value_conveyor.append("PhoneWarnCounter2={}".format(PhoneWarnCounter2))
-            value_conveyor.append("CigaretteWarnCounter2={}".format(CigaretteWarnCounter2))
-            value_conveyor.append("TextingWarnCounter2={}".format(TextingWarnCounter2))
-            value_conveyor.append("DistractionWarnCounter={}".format(DistractionWarnCounter))
+            # detection process
+            objs,pred= Object_detector.detect(img)
+            LstmDetFlag = True
+            looking = ""
+            
+            value_conveyor = []
+            
+            for obj in objs:
+                # print(obj)
+                label = obj['label']
+                score = obj['score']
+                [(xmin,ymin),(xmax,ymax)] = obj['bbox']
+                color = colors[names.index(label)]
+                #gn = torch.tensor(im0.shape)[[1, 0, 1, 0]]  # normalization gain whwh
+                coords = torch.tensor([pred[0][:, :4][objs.index(obj)].tolist()])
+                coords = scale_coords(img.shape, coords, im0.shape).round()
+                plot_one_box(coords.tolist()[0], im0, label=label, color=color, line_thickness=1)
+                
+                if opt.drv_gaze:
+                    if label == "DriverFace":
+                        looking = Gaze_Detector.predict_DriverGaze(frame, obj)
+
+            if opt.lstm_detect and LstmDetFlag:
+                LstmDetFlag = False
+                lstm_dat = LSTM_detector.elestiem(pred,names,frame.shape,img.shape)
+                lstm_dat.append(1.0 if looking=="forward" else 0.0)
+                lstm_o,lstm_output = LSTM_detector.lstm_det(lstm_dat)
+                distractionLevel += lstm_output[0]*distLevPHN
+                distractionLevel += lstm_output[1]*distLevCIG
+                distractionLevel += lstm_output[2]*distLevTEX
+                distractionLevel += (1.0 if looking=="forward" else 0.0)*distLevLKG
+                lab = ''.join([str(elem) for elem in lstm_o])
+                PhoneCall = bool(int(lstm_o[0]))
+                Smoking = bool(int(lstm_o[1]))
+                Texting = bool(int(lstm_o[2]))
+                width = im0.shape[1]
+                height = im0.shape[0]
+                text_scale = height/960
+                txt_wid = int(width/4)
+                txt_height = int(20*(text_scale/0.5))
+                im0 = cv2.putText(im0, "Phone Call: " + ("True" if PhoneCall else "False"), (0, txt_height), 0, text_scale, ([0, 0, 255] if PhoneCall else [255, 0, 0]), thickness=1, lineType=cv2.LINE_AA)
+                im0 = cv2.putText(im0, "   Smoking: " + ("True" if Smoking else "False"), (txt_wid*1, txt_height), 0, text_scale, ([0, 0, 225] if Smoking else [225, 0, 0]), thickness=1, lineType=cv2.LINE_AA)
+                im0 = cv2.putText(im0, "   Texting: " + ("True" if Texting else "False"), (txt_wid*2, txt_height), 0, text_scale, ([0, 0, 225] if Texting else [225, 0, 0]), thickness=1, lineType=cv2.LINE_AA)
+                im0 = cv2.putText(im0, "   Looking: " + (looking),                          (txt_wid*3, txt_height), 0, text_scale, ([0, 0, 225] if looking=="other" else [225, 0, 0]), thickness=1, lineType=cv2.LINE_AA)
+                
+                value_conveyor.append("PhnCall" + ("=1" if PhoneCall else "=0"))
+                value_conveyor.append("Smk" + ("=1" if Smoking else "=0"))
+                value_conveyor.append("Txt" + ("=1" if Texting else "=0"))
+
+                # Trigger Warnings via Manager
+                if PhoneCall:
+                    warning_manager.trigger_phone_warning(PERSON_NAME)
+                if Smoking:
+                    warning_manager.trigger_cigarette_warning(PERSON_NAME)
+                if Texting:
+                    warning_manager.trigger_texting_warning(PERSON_NAME)
+                if distractionLevel.item()*100 > 40.0:
+                    warning_manager.trigger_distraction_warning(PERSON_NAME, distractionLevel.item())
+
+            im0 = cv2.putText(im0, "Distraction: % {:.2f}".format(distractionLevel.item()*100 if isinstance(distractionLevel, (float, int)) else distractionLevel.item()*100),(0, txt_height*3), 0, text_scale,[0, 0, 255], thickness=1, lineType=cv2.LINE_AA)
+            value_conveyor.append("DistractionLevel={:.2f}".format(distractionLevel if isinstance(distractionLevel, (float, int)) else distractionLevel.item()*100))
+            
+            # Log counters if needed (Optional: We could expose them from warning_manager if required for dweeting)
+            # For now, suppressing detailed counter logging in value_conveyor as headers have changed
             
             if dweeting: threading.Thread(target = dweet, args = [value_conveyor], daemon = True).start()
             FPS = int(1/(time.time()-time1))
@@ -395,8 +277,10 @@ if __name__ == '__main__':
     os.makedirs(project_path)
     
         
-    if opt.zte_device:
-        zte_modem = zte_modem("192.168.0.1","admin")
+    # Initialization of modem is now handled in WarningManager
+    # if opt.zte_device:
+    #     zte_modem = zte_modem("192.168.0.1","admin")
+    
     if opt.source == "csicam":
         opt.source = gstreamer_pipeline(
             capture_width=3264,

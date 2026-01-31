@@ -1,0 +1,265 @@
+PS C:\Users\kubil\Documents\GitHub\SecurelyDrive_v2> ls -r
+
+
+    Directory: C:\Users\kubil\Documents\GitHub\SecurelyDrive_v2
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         1.01.2026     22:16                data
+d-----        31.01.2026     03:58                elements
+d-----         1.01.2026     22:16                models
+d-----         1.01.2026     22:16                utils
+d-----         1.01.2026     22:16                wav
+d-----         1.01.2026     22:16                weights
+-a----         1.01.2026     22:29            297 .env
+-a----         1.01.2026     22:16             68 .gitattributes
+-a----         1.01.2026     22:29             76 .gitignore
+-a----         1.01.2026     22:16            230 Classes.txt
+-a----         1.01.2026     22:16           3393 dashboard.json
+-a----         1.01.2026     22:16             33 freeboard.txt
+-a----         1.01.2026     22:31          13853 new_detect.py
+-a----         1.01.2026     22:29            107 requirements.txt
+-a----         1.01.2026     22:31            727 run.sh
+-a----        31.01.2026     03:58          12252 securelyDrive.zip
+-a----         1.01.2026     22:16            412 zte_modem_test.py
+
+
+    Directory: C:\Users\kubil\Documents\GitHub\SecurelyDrive_v2\data
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         1.01.2026     22:16          41442 20200224001_0000.jpg
+-a----         1.01.2026     22:16          42438 20200224001_0030.jpg
+-a----         1.01.2026     22:16          42922 20200224001_0031.jpg
+-a----         1.01.2026     22:16          42414 20200224001_0037.jpg
+-a----         1.01.2026     22:16          43229 20200224001_0043.jpg
+-a----         1.01.2026     22:16          42817 20200224001_0045.jpg
+-a----         1.01.2026     22:16          43306 20200224001_0047.jpg
+-a----         1.01.2026     22:16          43222 20200224001_0063.jpg
+-a----         1.01.2026     22:16          43669 20200224001_0069.jpg
+-a----         1.01.2026     22:16          44609 20200224001_0079.jpg
+-a----         1.01.2026     22:16          40857 20200224001_0088.jpg
+-a----         1.01.2026     22:16          40902 20200224001_0089.jpg
+-a----         1.01.2026     22:16          43572 20200224001_0117.jpg
+-a----         1.01.2026     22:16          43520 20200224001_0152.jpg
+-a----         1.01.2026     22:16          43844 20200224001_0154.jpg
+-a----         1.01.2026     22:16          43227 20200224001_0197.jpg
+-a----         1.01.2026     22:16          44168 20200224001_0282.jpg
+-a----         1.01.2026     22:16          43526 20200224001_0283.jpg
+-a----         1.01.2026     22:16          44911 20200224001_0290.jpg
+-a----         1.01.2026     22:16          43635 20200224001_0293.jpg
+-a----         1.01.2026     22:16          43216 20200224001_0295.jpg
+-a----         1.01.2026     22:16          39493 20200224001_0296.jpg
+-a----         1.01.2026     22:16          45238 20200224001_0306.jpg
+-a----         1.01.2026     22:16          44625 20200224001_0307.jpg
+-a----         1.01.2026     22:16          45177 20200224001_0308.jpg
+-a----         1.01.2026     22:16          44386 20200224001_0309.jpg
+-a----         1.01.2026     22:16          39545 20200224001_0314.jpg
+-a----         1.01.2026     22:16          41316 20200224001_0315.jpg
+-a----         1.01.2026     22:16          40695 20200224001_0317.jpg
+-a----         1.01.2026     22:16          40425 20200224001_0319.jpg
+
+
+    Directory: C:\Users\kubil\Documents\GitHub\SecurelyDrive_v2\elements
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         1.01.2026     22:16                __pycache__
+-a----         1.01.2026     22:16            556 Dweeting.py
+-a----         1.01.2026     22:16           8053 Look_classifier.py
+-a----         1.01.2026     22:16           5426 Lstm_decision.py
+-a----         1.01.2026     22:30           7381 warning_manager.py
+-a----         1.01.2026     22:16           2449 yolo.py
+-a----         1.01.2026     22:16           2608 zte_modem_api.py
+
+
+    Directory: C:\Users\kubil\Documents\GitHub\SecurelyDrive_v2\elements\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         1.01.2026     22:16            853 Dweeting.cpython-37.pyc
+-a----         1.01.2026     22:16           5848 Look_classifier.cpython-37.pyc
+-a----         1.01.2026     22:16           4014 Lstm_decision.cpython-37.pyc
+-a----         1.01.2026     22:16           1939 yolo.cpython-37.pyc
+-a----         1.01.2026     22:16           1952 yolo.cpython-38.pyc
+-a----         1.01.2026     22:16           2265 zte_modem_api.cpython-37.pyc
+
+
+    Directory: C:\Users\kubil\Documents\GitHub\SecurelyDrive_v2\models
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         1.01.2026     22:16                hub
+d-----         1.01.2026     22:16                __pycache__
+-a----         1.01.2026     22:16          17265 common.py
+-a----         1.01.2026     22:16           5440 experimental.py
+-a----         1.01.2026     22:16           7408 export.py
+-a----         1.01.2026     22:16          14006 yolo.py
+-a----         1.01.2026     22:16           1413 yolov5l.yaml
+-a----         1.01.2026     22:16           1415 yolov5m.yaml
+-a----         1.01.2026     22:16           1415 yolov5s.yaml
+-a----         1.01.2026     22:16           1415 yolov5x.yaml
+-a----         1.01.2026     22:16              0 __init__.py
+
+
+    Directory: C:\Users\kubil\Documents\GitHub\SecurelyDrive_v2\models\hub
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         1.01.2026     22:16           3414 anchors.yaml
+-a----         1.01.2026     22:16           1582 yolov3-spp.yaml
+-a----         1.01.2026     22:16           1237 yolov3-tiny.yaml
+-a----         1.01.2026     22:16           1575 yolov3.yaml
+-a----         1.01.2026     22:16           1287 yolov5-fpn.yaml
+-a----         1.01.2026     22:16           1792 yolov5-p2.yaml
+-a----         1.01.2026     22:16           1865 yolov5-p6.yaml
+-a----         1.01.2026     22:16           2299 yolov5-p7.yaml
+-a----         1.01.2026     22:16           1507 yolov5-panet.yaml
+-a----         1.01.2026     22:16           2037 yolov5l6.yaml
+-a----         1.01.2026     22:16           2039 yolov5m6.yaml
+-a----         1.01.2026     22:16           1454 yolov5s-transformer.yaml
+-a----         1.01.2026     22:16           2039 yolov5s6.yaml
+-a----         1.01.2026     22:16           2039 yolov5x6.yaml
+
+
+    Directory: C:\Users\kubil\Documents\GitHub\SecurelyDrive_v2\models\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         1.01.2026     22:16          19024 common.cpython-37.pyc
+-a----         1.01.2026     22:16          18599 common.cpython-38.pyc
+-a----         1.01.2026     22:16           6070 experimental.cpython-37.pyc
+-a----         1.01.2026     22:16           5978 experimental.cpython-38.pyc
+-a----         1.01.2026     22:16          11060 yolo.cpython-37.pyc
+-a----         1.01.2026     22:16          11085 yolo.cpython-38.pyc
+-a----         1.01.2026     22:16            140 __init__.cpython-37.pyc
+-a----         1.01.2026     22:16            147 __init__.cpython-38.pyc
+
+
+    Directory: C:\Users\kubil\Documents\GitHub\SecurelyDrive_v2\utils
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         1.01.2026     22:16                aws
+d-----         1.01.2026     22:16                flask_rest_api
+d-----         1.01.2026     22:16                google_app_engine
+d-----         1.01.2026     22:16                wandb_logging
+d-----         1.01.2026     22:16                __pycache__
+-a----         1.01.2026     22:16           3820 activations.py
+-a----         1.01.2026     22:16           7299 autoanchor.py
+-a----         1.01.2026     22:16          46276 datasets.py
+-a----         1.01.2026     22:16          29829 general.py
+-a----         1.01.2026     22:16           5792 google_utils.py
+-a----         1.01.2026     22:16           9676 loss.py
+-a----         1.01.2026     22:16           9192 metrics.py
+-a----         1.01.2026     22:16          18952 plots.py
+-a----         1.01.2026     22:16          13026 torch_utils.py
+-a----         1.01.2026     22:16              0 __init__.py
+
+
+    Directory: C:\Users\kubil\Documents\GitHub\SecurelyDrive_v2\utils\aws
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         1.01.2026     22:16            806 mime.sh
+-a----         1.01.2026     22:16           1132 resume.py
+-a----         1.01.2026     22:16           1274 userdata.sh
+-a----         1.01.2026     22:16              0 __init__.py
+
+
+    Directory: C:\Users\kubil\Documents\GitHub\SecurelyDrive_v2\utils\flask_rest_api
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         1.01.2026     22:16            312 example_request.py
+-a----         1.01.2026     22:16           1777 README.md
+-a----         1.01.2026     22:16           1115 restapi.py
+
+
+    Directory: C:\Users\kubil\Documents\GitHub\SecurelyDrive_v2\utils\google_app_engine
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         1.01.2026     22:16            100 additional_requirements.txt
+-a----         1.01.2026     22:16            186 app.yaml
+-a----         1.01.2026     22:16            846 Dockerfile
+
+
+    Directory: C:\Users\kubil\Documents\GitHub\SecurelyDrive_v2\utils\wandb_logging
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         1.01.2026     22:16            824 log_dataset.py
+-a----         1.01.2026     22:16          17212 wandb_utils.py
+-a----         1.01.2026     22:16              0 __init__.py
+
+
+    Directory: C:\Users\kubil\Documents\GitHub\SecurelyDrive_v2\utils\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         1.01.2026     22:16           6209 autoanchor.cpython-37.pyc
+-a----         1.01.2026     22:16           6173 autoanchor.cpython-38.pyc
+-a----         1.01.2026     22:16          34641 datasets.cpython-37.pyc
+-a----         1.01.2026     22:16          34519 datasets.cpython-38.pyc
+-a----         1.01.2026     22:16          23460 general.cpython-37.pyc
+-a----         1.01.2026     22:16          23518 general.cpython-38.pyc
+-a----         1.01.2026     22:16           3656 google_utils.cpython-37.pyc
+-a----         1.01.2026     22:16           3709 google_utils.cpython-38.pyc
+-a----         1.01.2026     22:16           7663 metrics.cpython-37.pyc
+-a----         1.01.2026     22:16           7606 metrics.cpython-38.pyc
+-a----         1.01.2026     22:16          16243 plots.cpython-37.pyc
+-a----         1.01.2026     22:16          16050 plots.cpython-38.pyc
+-a----         1.01.2026     22:16          11554 torch_utils.cpython-37.pyc
+-a----         1.01.2026     22:16          11617 torch_utils.cpython-38.pyc
+-a----         1.01.2026     22:16            139 __init__.cpython-37.pyc
+-a----         1.01.2026     22:16            146 __init__.cpython-38.pyc
+
+
+    Directory: C:\Users\kubil\Documents\GitHub\SecurelyDrive_v2\wav
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         1.01.2026     22:16         203758 Cigarette - Fatma.wav
+-a----         1.01.2026     22:16         204580 Cigarette - Mahir.wav
+-a----         1.01.2026     22:16         321506 CigaretteWarn - Fatma.wav
+-a----         1.01.2026     22:16         302118 CigaretteWarn - Mahir.wav
+-a----         1.01.2026     22:16         252496 DistractionLevel - Fatma.wav
+-a----         1.01.2026     22:16         234112 DistractionLevel - Mahir.wav
+-a----         1.01.2026     22:16         234740 PhoneCall - Fatma.wav
+-a----         1.01.2026     22:16         225056 PhoneCall - Mahir.wav
+-a----         1.01.2026     22:16         318234 PhoneCallWarn - Fatma.wav
+-a----         1.01.2026     22:16         297142 PhoneCallWarn - Mahir.wav
+-a----         1.01.2026     22:16         250874 Texting - Fatma.wav
+-a----         1.01.2026     22:16         239456 Texting - Mahir.wav
+-a----         1.01.2026     22:16         302736 TextingWarn - Fatma.wav
+-a----         1.01.2026     22:16         283576 TextingWarn - Mahir.wav
+
+
+    Directory: C:\Users\kubil\Documents\GitHub\SecurelyDrive_v2\weights
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         1.01.2026     22:16       94365249 DriverGazeModel.pt
+-a----         1.01.2026     22:16        1368591 LSTMmodel.pkl
+-a----         1.01.2026     22:16       14785709 ObjectDetectorModel.pt
+-a----         1.01.2026     22:16        1367599 regress.pkl
+-a----         1.01.2026     22:16              0 __init__.py
+
+
+PS C:\Users\kubil\Documents\GitHub\SecurelyDrive_v2>
